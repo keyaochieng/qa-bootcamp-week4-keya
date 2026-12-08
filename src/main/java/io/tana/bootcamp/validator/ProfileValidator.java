@@ -19,4 +19,21 @@ public class ProfileValidator {
         }
         return user.getSettings().getNotifications();
     }
+
+    /**
+     * Returns a user-friendly label ("on", "off", or "not set")
+     * for the user's notifications setting without crashing on nulls.
+     */
+    public static String notificationLabel(User user) {
+        // Check from outside in so we never call a getter on null
+        if (user == null
+                || user.getSettings() == null
+                || user.getSettings().getNotifications() == null) {
+            return "not set";
+        }
+        if (user.getSettings().getNotifications()) {
+            return "on";
+        }
+        return "off";
+    }
 }
